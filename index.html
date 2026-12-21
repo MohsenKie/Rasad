@@ -60,6 +60,8 @@
 .subject-progress-list{display:grid;gap:12px}.subject-progress-item{padding:10px 0;border-bottom:1px solid #27334c}.subject-progress-item:last-child{border-bottom:0}.subject-progress-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.subject-progress-name{display:flex;align-items:center;gap:7px;font-weight:700;min-width:0}.subject-progress-stats{font-size:11px;color:var(--muted);white-space:nowrap}.subject-progress-item .progress{height:7px;margin:7px 0 4px}.subject-progress-item .progress>div{background:var(--course-color,var(--accent))}.subject-progress-foot{font-size:11px;color:var(--muted)}
 .weekly-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compare-box{padding:12px;background:#0e172a;border:1px solid #273754;border-radius:12px}.compare-box span{font-size:11px;color:var(--muted);display:block}.compare-box strong{font-size:20px;display:block;margin:3px 0}.trend-line{margin-top:12px;padding:11px 12px;border-radius:10px;font-size:12px;background:#17243b;border:1px solid #2d4162}.trend-line.good{background:#102b2b;border-color:#285b50}.trend-line.warn{background:#2a2518;border-color:#65532e}.trend-line.bad{background:#301b2a;border-color:#693447}
 .activity-heatmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.heat-cell{min-width:0;border:1px solid #293754;background:#10192b;border-radius:8px;padding:7px 3px;text-align:center}.heat-cell .heat-day{font-size:10px;color:var(--muted)}.heat-cell .heat-hours{font-size:11px;font-weight:700;margin-top:3px}.heat-cell .heat-date{font-size:10px;color:var(--muted)}.heat-cell.level-1{background:#17352f;border-color:#28594e}.heat-cell.level-2{background:#1b5546;border-color:#26735c}.heat-cell.level-3{background:#21785c;border-color:#329a75}.heat-cell.level-4{background:#2da879;border-color:#50c995;color:#061a14}.heat-cell.level-4 .heat-day,.heat-cell.level-4 .heat-date{color:#123b2d}.heat-cell.no-entry{opacity:.7}.heat-key{display:inline-block;width:10px;height:10px;border-radius:3px;background:#10192b;border:1px solid #293754}.heat-key.heat-1{background:#17352f}.heat-key.heat-2{background:#1b5546}.heat-key.heat-3{background:#21785c}.heat-key.heat-4{background:#2da879}
+/* Configurable full-range consistency calendar */
+.consistency-settings{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:4px 0 16px;padding:13px;background:#0e172a;border:1px solid #273754;border-radius:12px}.consistency-settings .field{min-width:0}.consistency-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.consistency-dow{text-align:center;color:var(--muted);font-size:11px;padding:4px 0}.consistency-cell{position:relative;min-width:0;min-height:58px;padding:6px 3px;border:1px solid #34415b;border-radius:8px;background:#182238;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}.consistency-cell .consistency-date{font-size:12px;font-weight:800}.consistency-cell .consistency-month{font-size:9px;color:#c5d0e8;line-height:1.2}.consistency-cell .consistency-hours{font-size:10px;color:#e5eaf7}.consistency-cell.no-study{background:#512432;border-color:#a3435b}.consistency-cell.low-study{background:#514321;border-color:#94752e}.consistency-cell.studied{background:#174638;border-color:#28785c}.consistency-cell.high-study{background:#21684f;border-color:#329a75}.consistency-cell.future{background:#111827;border-color:#273246;color:#718096;opacity:.72}.consistency-cell.future .consistency-hours{color:#718096}.consistency-empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-size:13px}.consistency-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:11px}.consistency-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:middle}.consistency-legend .red{background:#a3435b}.consistency-legend .yellow{background:#94752e}.consistency-legend .green{background:#28785c}.consistency-legend .gray{background:#273246}
 @media(max-width:650px){.today-summary{grid-template-columns:1fr 1fr}.today-summary .summary-mini:last-child{grid-column:1/-1}.weekly-compare{grid-template-columns:1fr}.today-task{align-items:flex-start}.today-task .tinybtn{white-space:nowrap}.activity-heatmap{gap:4px}.heat-cell{padding:5px 1px}.heat-cell .heat-day,.heat-cell .heat-date{font-size:9px}}
 /* Layout repair: prevent dashboard cards from collapsing into narrow columns at browser zoom / medium viewports. */
 .wrap{width:100%;max-width:1280px;min-width:0}
@@ -250,8 +252,19 @@ body.todo-mode #todoView .todo-toolbar:first-child button{white-space:nowrap}
   </article>
 
   <article class="card span-12" id="activityCalendarCard">
-    <div class="card-head"><div><h2>تقویم استمرار مطالعه</h2><div class="metric-note">نمای ۳۵ روز اخیر؛ شدت رنگ بر اساس ساعت ثبت‌شده است. روزهای آینده از محاسبه کنار گذاشته می‌شوند.</div></div><div class="legend"><span>کمتر</span><i class="heat-key heat-1"></i><i class="heat-key heat-2"></i><i class="heat-key heat-3"></i><i class="heat-key heat-4"></i><span>بیشتر</span></div></div>
-    <div id="activityHeatmap" class="activity-heatmap"></div>
+    <div class="card-head"><div><h2>تقویم استمرار مطالعه</h2><div class="metric-note">تمام روزهای بازهٔ انتخابی، از تاریخ شروع تا روز کنکور، یک‌جا نمایش داده می‌شوند.</div></div><span class="tag">نمای کامل بازه</span></div>
+    <div class="consistency-settings">
+      <div class="field datefield"><label for="consistencyStartDate">تاریخ شروع تقویم (شمسی)</label><div class="datecontrol"><input type="text" id="consistencyStartDate" placeholder="۱۴۰۵/۰۹/۰۱" inputmode="numeric" autocomplete="off"><button type="button" class="secondary calendarbtn" data-calendar="consistencyStartDate" aria-label="بازکردن تقویم">▦</button></div><div class="calendar" id="consistencyStartDateCalendar" hidden></div></div>
+      <button class="primary" type="button" id="saveConsistencyRange">ذخیره تاریخ شروع</button>
+    </div>
+    <div id="consistencyCalendar" class="consistency-calendar"></div>
+    <div class="consistency-legend">
+      <span><i class="red"></i>بدون مطالعه</span>
+      <span><i class="yellow"></i>کمتر از ۲ ساعت</span>
+      <span><i class="green"></i>۲ تا کمتر از ۴ ساعت</span>
+      <span><i class="green" style="background:#329a75"></i>۴ ساعت و بیشتر</span>
+      <span><i class="gray"></i>روزهای آینده</span>
+    </div>
   </article>
 
   <article class="card span-12 collapsible-card">
@@ -372,7 +385,7 @@ function fmtDuration(hours){let mins=Math.round(Math.max(0,Number(hours)||0)*60)
 function parseDuration(value){const m=digitsToLatin(value).trim().match(/^(\d{1,3}):([0-5]\d)$/);if(!m)return null;const h=Number(m[1]),min=Number(m[2]);if(h>24||(h===24&&min>0))return null;return h+min/60;}
 function startWeek(s){const d=parseDate(s);d.setDate(d.getDate()-((d.getDay()+1)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function addDays(s,n){const d=parseDate(s);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-let state={entries:{},goalHours:1200,examDate:'',cycles:[],subjectColors:{},subjects:[],todos:[]};
+let state={entries:{},goalHours:1200,examDate:'',consistencyStartDate:'',cycles:[],subjectColors:{},subjects:[],todos:[]};
 const cycleStages=[
  {key:'review',label:'مرور فصل',delay:1,color:'#38bdf8',bg:'#102d3c'},
  {key:'video',label:'ویدیوی نکته و تست',delay:2,color:'#c084fc',bg:'#2b1b3d'},
@@ -515,7 +528,7 @@ async function initializeCloudSession(session){
  const {data,error}=await supabaseClient.from('dashboard_state').select('state').eq('user_id',currentUser.id).maybeSingle();
  if(error){currentUser=null;$('cloudStatus').textContent='خطا در اتصال به دیتابیس';$('authOverlay').style.display='flex';showAuthMessage('ورود انجام شد، اما خواندن دیتابیس ناموفق بود: '+error.message,true);return}
  if(data&&data.state&&typeof data.state==='object'){
-   state={entries:{},goalHours:1200,examDate:'',cycles:[],subjectColors:{},subjects:[],todos:[],...data.state};if(!Array.isArray(state.todos))state.todos=[];
+   state={entries:{},goalHours:1200,examDate:'',consistencyStartDate:'',cycles:[],subjectColors:{},subjects:[],todos:[],...data.state};if(typeof state.consistencyStartDate!=='string')state.consistencyStartDate='';if(!Array.isArray(state.todos))state.todos=[];
    if(!state.entries||typeof state.entries!=='object')state.entries={};if(!Array.isArray(state.cycles))state.cycles=[];if(!Array.isArray(state.subjects))state.subjects=[];if(!state.subjectColors||typeof state.subjectColors!=='object')state.subjectColors={};
    localStorage.setItem(STORE,JSON.stringify(state));
  }else{
@@ -531,7 +544,7 @@ async function initializeCloudSession(session){
    if(insertError){currentUser=null;$('authOverlay').style.display='flex';showAuthMessage('ذخیره اولیه ناموفق بود: '+insertError.message,true);return}
  }
  cloudReady=true;$('authOverlay').style.display='none';$('signOutBtn').hidden=false;$('cloudStatus').textContent='اتصال ابری: متصل و همگام‌شده';
- displayDateInput('entryDate',todayISO());displayDateInput('examDate',state.examDate||'');$('targetHours').value=state.goalHours||1200;render();renderCycles();renderSubjects('');renderTodayAndInsights();renderTodoPreview();
+ displayDateInput('entryDate',todayISO());displayDateInput('examDate',state.examDate||'');displayDateInput('consistencyStartDate',state.consistencyStartDate||todayISO());$('targetHours').value=state.goalHours||1200;render();renderCycles();renderSubjects('');renderTodayAndInsights();renderTodoPreview();
 }
 $('signInBtn').addEventListener('click',handleSignIn);$('signUpBtn').addEventListener('click',handleSignUp);
 $('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')handleSignIn()});
@@ -608,8 +621,33 @@ function renderTodayAndInsights(){
  const last7=sum(entriesBetween(addDays(today,-6),today)),prev7=sum(entriesBetween(addDays(today,-13),addDays(today,-7))),weekBox=$('weeklyInsight');const delta=last7-prev7,pct=prev7?delta/prev7*100:(last7?100:0);const trendClass=delta>0?'good':delta<0?'warn':'';weekBox.innerHTML=`<div class="weekly-compare"><div class="compare-box"><span>۷ روز اخیر</span><strong>${fmtDuration(last7)} <small>ساعت</small></strong><span>میانگین ${fmtDuration(last7/7)} ساعت در روز</span></div><div class="compare-box"><span>۷ روز قبل از آن</span><strong>${fmtDuration(prev7)} <small>ساعت</small></strong><span>میانگین ${fmtDuration(prev7/7)} ساعت در روز</span></div></div><div class="trend-line ${trendClass}">${delta>0?'روند افزایشی: ':delta<0?'روند کاهشی: ':'روند ثابت: '}${delta===0?'مجموع ساعت دو بازه برابر است.':`${fmtDuration(Math.abs(delta))} ساعت ${delta>0?'بیشتر':'کمتر'} (${fmt1(Math.abs(pct))}٪ نسبت به بازه قبلی).`} ${last7===0?'در هفت روز اخیر مطالعه‌ای ثبت نشده؛ بررسی کن که این موضوع عمدی بوده یا ثبت‌ها جا افتاده‌اند.':''}</div>`;
  const heat=$('activityHeatmap');heat.innerHTML='';const days=['ی','د','س','چ','پ','ج','ش'];for(let i=34;i>=0;i--){const date=addDays(today,-i),hours=Number(state.entries[date]?.hours||0),level=hours===0?0:hours<2?1:hours<4?2:hours<6?3:4,jp=jalaliParts(parseDate(date)),cell=document.createElement('div');cell.className='heat-cell level-'+level+(hours===0?' no-entry':'');cell.title=dateFa(date)+' · '+fmtDuration(hours)+' ساعت';const day=document.createElement('div');day.className='heat-day';day.textContent=days[parseDate(date).getDay()];const val=document.createElement('div');val.className='heat-hours';val.textContent=hours?fmtDuration(hours):'—';const d=document.createElement('div');d.className='heat-date';d.textContent=fmt(jp.day);cell.append(day,val,d);heat.append(cell)}
 }
+function renderConsistencyCalendar(){
+ const box=$('consistencyCalendar');if(!box)return;box.innerHTML='';
+ const start=state.consistencyStartDate||'',end=state.examDate||'',today=todayISO();
+ if(!start||!end){box.innerHTML='<div class="consistency-empty">تاریخ شروع و تاریخ کنکور را در بخش تنظیمات وارد کن تا کل بازه نمایش داده شود.</div>';return}
+ if(start>end){box.innerHTML='<div class="consistency-empty">تاریخ شروع باید قبل از تاریخ کنکور یا برابر با آن باشد.</div>';return}
+ const firstDay=(parseDate(start).getDay()+1)%7;
+ for(let i=0;i<7;i++){const d=document.createElement('div');d.className='consistency-dow';d.textContent=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'][i];box.append(d)}
+ for(let i=0;i<firstDay;i++){const blank=document.createElement('div');box.append(blank)}
+ const count=dayDiff(start,end);
+ for(let i=0;i<=count;i++){
+  const date=addDays(start,i),hours=Number(state.entries[date]?.hours)||0,jp=jalaliParts(parseDate(date));
+  const cell=document.createElement('div');cell.className='consistency-cell';
+  if(date>today)cell.classList.add('future');
+  else if(hours<=0)cell.classList.add('no-study');
+  else if(hours<2)cell.classList.add('low-study');
+  else if(hours<4)cell.classList.add('studied');
+  else cell.classList.add('high-study');
+  cell.title=dateFa(date)+' · '+(date>today?'هنوز نرسیده':hours>0?fmtDuration(hours)+' ساعت مطالعه':'بدون مطالعه ثبت‌شده');
+  const month=document.createElement('div');month.className='consistency-month';month.textContent=jp.day===1||i===0?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'short'}).format(parseDate(date)):'';
+  const day=document.createElement('div');day.className='consistency-date';day.textContent=fmt(jp.day);
+  const val=document.createElement('div');val.className='consistency-hours';val.textContent=date>today?'آینده':hours>0?fmtDuration(hours):'۰ ساعت';
+  cell.append(month,day,val);box.append(cell);
+ }
+}
 function render(){
  renderWeeklyTable();
+ renderConsistencyCalendar();
  const today=todayISO(),entries=Object.entries(state.entries),total=sum(entries),goal=Number(state.goalHours)||0;
  $('todayLabel').textContent='امروز: '+new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(parseDate(today))+'، '+dateFa(today);
  $('totalMetric').innerHTML=fmtDuration(total)+' <small>ساعت</small>';
@@ -666,14 +704,15 @@ load();
 supabaseClient.auth.getSession().then(({data})=>initializeCloudSession(data.session)).catch(err=>showAuthMessage('خطا در بررسی ورود: '+err.message,true));
 $('chartPeriod').addEventListener('change',drawChart);
 function displayDateInput(id,iso){$(id).value=iso?isoToJalali(iso):''}
-displayDateInput('entryDate',todayISO());displayDateInput('examDate',state.examDate||'');$('targetHours').value=state.goalHours||1200;
+displayDateInput('entryDate',todayISO());displayDateInput('examDate',state.examDate||'');displayDateInput('consistencyStartDate',state.consistencyStartDate||todayISO());$('targetHours').value=state.goalHours||1200;
 $('saveEntry').onclick=()=>{const date=jalaliToISO($('entryDate').value),rawH=digitsToLatin($('entryHours').value).trim(),rawM=digitsToLatin($('entryMinutes').value).trim(),h=rawH===''?0:Number(rawH),m=rawM===''?0:Number(rawM),duration=(Number.isInteger(h)&&Number.isInteger(m)&&h>=0&&h<=24&&m>=0&&m<=59&&(h<24||m===0)&&(rawH!==''||rawM!==''))?h+m/60:null,note=$('entryNote').value.trim();if(!date){alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۸/۰۱ وارد یا از تقویم انتخاب کن.');return}if(duration===null){alert('ساعت را بین ۰ تا ۲۴ و دقیقه را بین ۰ تا ۵۹ وارد کن. برای ۲۴ ساعت، دقیقه باید صفر باشد.');return}state.entries[date]={hours:duration,note};save();render();$('entryHours').value='';$('entryMinutes').value='';$('entryNote').value=''};
 $('clearEntry').onclick=()=>{displayDateInput('entryDate',todayISO());$('entryHours').value='';$('entryMinutes').value='';$('entryNote').value=''};
 $('saveGoal').onclick=()=>{const date=jalaliToISO($('examDate').value),h=Number(digitsToLatin($('targetHours').value));if(!date){alert('تاریخ شمسی کنکور را وارد یا از تقویم انتخاب کن.');return}if(!Number.isFinite(h)||h<=0){alert('هدف باید عددی بزرگ‌تر از صفر باشد.');return}state.examDate=date;state.goalHours=h;save();render()};
+$('saveConsistencyRange').onclick=()=>{const start=jalaliToISO($('consistencyStartDate').value);if(!start){alert('تاریخ شروع شمسی را وارد یا از تقویم انتخاب کن.');return}if(!state.examDate){alert('ابتدا تاریخ کنکور را در بخش هدف کنکور ذخیره کن.');return}if(start>state.examDate){alert('تاریخ شروع نمی‌تواند بعد از تاریخ کنکور باشد.');return}state.consistencyStartDate=start;save();renderConsistencyCalendar();};
 $('exportCsv').onclick=()=>{const rows=[['تاریخ شمسی','ساعت مطالعه (HH:MM)','یادداشت'],...Object.entries(state.entries).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,v])=>[isoToJalali(d),fmtDuration(v.hours),v.note||''])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(csv,'rasad-study.csv','text/csv;charset=utf-8')};
 $('exportBackup').onclick=()=>downloadBlob(JSON.stringify(state,null,2),'rasad-backup.json','application/json');
-$('importBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x.entries!=='object')throw Error();if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;state={entries:x.entries||{},goalHours:Number(x.goalHours)||1200,examDate:x.examDate||'',cycles:Array.isArray(x.cycles)?x.cycles:[],subjectColors:x.subjectColors||{},subjects:Array.isArray(x.subjects)?x.subjects:[],todos:Array.isArray(x.todos)?x.todos:[]};save();displayDateInput('examDate',state.examDate);$('targetHours').value=state.goalHours;render();renderCycles();alert('نسخه پشتیبان بازیابی شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
-$('resetAll').onclick=()=>{if(confirm('همه رکوردها و تنظیمات حذف شوند؟ این کار قابل بازگشت نیست.')){state={entries:{},goalHours:1200,examDate:'',cycles:[],subjectColors:{},subjects:[],todos:[]};save();renderSubjects('');displayDateInput('examDate','');$('targetHours').value=1200;render();renderCycles()}};
+$('importBackup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x.entries!=='object')throw Error();if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;state={entries:x.entries||{},goalHours:Number(x.goalHours)||1200,examDate:x.examDate||'',consistencyStartDate:x.consistencyStartDate||'',cycles:Array.isArray(x.cycles)?x.cycles:[],subjectColors:x.subjectColors||{},subjects:Array.isArray(x.subjects)?x.subjects:[],todos:Array.isArray(x.todos)?x.todos:[]};save();displayDateInput('examDate',state.examDate);$('targetHours').value=state.goalHours;render();renderCycles();alert('نسخه پشتیبان بازیابی شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};
+$('resetAll').onclick=()=>{if(confirm('همه رکوردها و تنظیمات حذف شوند؟ این کار قابل بازگشت نیست.')){state={entries:{},goalHours:1200,examDate:'',consistencyStartDate:'',cycles:[],subjectColors:{},subjects:[],todos:[]};save();renderSubjects('');displayDateInput('examDate','');displayDateInput('consistencyStartDate','');$('targetHours').value=1200;render();renderCycles()}};
 function setupCalendar(inputId){
  const box=$(inputId+'Calendar');let shownYear,shownMonth;
  function draw(){box.innerHTML='';const head=document.createElement('div');head.className='calhead';const prev=document.createElement('button');prev.className='secondary';prev.textContent='‹';const label=document.createElement('strong');label.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(jalaliToDate(shownYear,shownMonth,1));const next=document.createElement('button');next.className='secondary';next.textContent='›';prev.onclick=()=>{shownMonth--;if(shownMonth<1){shownMonth=12;shownYear--}draw()};next.onclick=()=>{shownMonth++;if(shownMonth>12){shownMonth=1;shownYear++}draw()};head.append(prev,label,next);box.append(head);
@@ -685,7 +724,7 @@ function setupCalendar(inputId){
  $(inputId).addEventListener('focus',()=>{const iso=jalaliToISO($(inputId).value)||todayISO(),p=jalaliParts(parseDate(iso));shownYear=p.year;shownMonth=p.month});
 }
 function jalaliToDate(y,m,d){const iso=jalaliToISO(jalaliText(y,m,d));return parseDate(iso||todayISO())}
-setupCalendar('entryDate');setupCalendar('examDate');
+setupCalendar('entryDate');setupCalendar('examDate');setupCalendar('consistencyStartDate');
 displayDateInput('cycleStudyDate',todayISO());setupCalendar('cycleStudyDate');$('addCycle').onclick=addStudyCycle;$('addSubject').onclick=addSubject;renderSubjects();
 $('entryHours').addEventListener('input',e=>{if(Number(e.target.value)>24)e.target.value='24';});$('entryMinutes').addEventListener('input',e=>{if(Number(e.target.value)>59)e.target.value='59';});
 window.addEventListener('resize',()=>{clearTimeout(window.__chartResize);window.__chartResize=setTimeout(drawChart,100)});
