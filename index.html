@@ -625,10 +625,21 @@ function renderConsistencyCalendar(){
  if(!start||!end){box.innerHTML='<div class="empty" style="grid-column:1/-1">برای نمایش تقویم، تاریخ شروع را وارد و ذخیره کن و تاریخ کنکور را نیز در بخش هدف کنکور ثبت کن.</div>';return}
  if(start>end){box.innerHTML='<div class="empty" style="grid-column:1/-1">تاریخ شروع تقویم نمی‌تواند بعد از تاریخ کنکور باشد.</div>';return}
  ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'].forEach(w=>{const el=document.createElement('div');el.className='consistency-weekday';el.textContent=w;box.append(el)});
- let previousMonth='';for(let date=start;date<=end;date=addDays(date,1)){const jp=jalaliParts(parseDate(date)),monthKey=jp.year+'/'+jp.month;
-  if(monthKey!==previousMonth){const label=document.createElement('div');label.className='consistency-month';label.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(parseDate(date));box.append(label);previousMonth=monthKey;if(date===start){const offset=(parseDate(date).getDay()+1)%7;for(let i=0;i<offset;i++){const blank=document.createElement('div');blank.className='calempty';box.append(blank)}}}
-  const hours=Number(state.entries[date]?.hours)||0,isFuture=date>today,cell=document.createElement('div');cell.className='consistency-day '+(isFuture?'future-study':hours===0?'no-study':hours<2?'low-study':hours<4?'mid-study':'high-study');cell.title=dateFa(date)+' · '+fmtDuration(hours)+' ساعت';
-  const day=document.createElement('div');day.className='day-number';day.textContent=fmt(jp.day);const value=document.createElement('div');value.className='day-hours';value.textContent=isFuture?'آینده':fmtDuration(hours);cell.append(day,value);box.append(cell);
+ const addBlank=()=>{const blank=document.createElement('div');blank.className='calempty';box.append(blank)};
+ let previousMonth='';
+ for(let date=start;date<=end;date=addDays(date,1)){
+  const jp=jalaliParts(parseDate(date)),monthKey=jp.year+'/'+jp.month;
+  if(monthKey!==previousMonth){
+   if(previousMonth){const prev=addDays(date,-1),prevCol=(parseDate(prev).getDay()+1)%7;for(let i=prevCol+1;i<7;i++)addBlank()}
+   const label=document.createElement('div');label.className='consistency-month';label.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(parseDate(date));box.append(label);previousMonth=monthKey;
+   const offset=(parseDate(date).getDay()+1)%7;for(let i=0;i<offset;i++)addBlank();
+  }
+  const hours=Number(state.entries[date]?.hours)||0,isFuture=date>today,cell=document.createElement('div');
+  cell.className='consistency-day '+(isFuture?'future-study':hours===0?'no-study':hours<2?'low-study':hours<4?'mid-study':'high-study');
+  cell.title=dateFa(date)+' · '+fmtDuration(hours)+' ساعت';
+  const day=document.createElement('div');day.className='day-number';day.textContent=fmt(jp.day);
+  const value=document.createElement('div');value.className='day-hours';value.textContent=isFuture?'آینده':fmtDuration(hours);
+  cell.append(day,value);box.append(cell);
  }
 }
 function render(){
