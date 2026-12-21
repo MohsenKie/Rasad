@@ -252,8 +252,7 @@ body.todo-mode #todoView .todo-toolbar:first-child button{white-space:nowrap}
   </article>
 
   <article class="card span-12" id="activityCalendarCard">
-    <div class="card-head"><div><h2>تقویم استمرار مطالعه</h2><div class="metric-note">بازهٔ کامل از تاریخ شروع تا روز کنکور، در یک نمای پیوسته.</div></div><button class="primary" type="button" id="toggleConsistencyCalendar" aria-expanded="false">نمایش تقویم استمرار</button></div>
-    <div id="consistencyCalendarContent" hidden>
+    <div class="card-head"><div><h2>تقویم استمرار مطالعه</h2><div class="metric-note">تمام روزهای بازهٔ انتخابی، از تاریخ شروع تا روز کنکور، یک‌جا نمایش داده می‌شوند.</div></div><span class="tag">نمای کامل بازه</span></div>
     <div class="consistency-settings">
       <div class="field datefield"><label for="consistencyStartDate">تاریخ شروع تقویم (شمسی)</label><div class="datecontrol"><input type="text" id="consistencyStartDate" placeholder="۱۴۰۵/۰۹/۰۱" inputmode="numeric" autocomplete="off"><button type="button" class="secondary calendarbtn" data-calendar="consistencyStartDate" aria-label="بازکردن تقویم">▦</button></div><div class="calendar" id="consistencyStartDateCalendar" hidden></div></div>
       <button class="primary" type="button" id="saveConsistencyRange">ذخیره تاریخ شروع</button>
@@ -265,7 +264,6 @@ body.todo-mode #todoView .todo-toolbar:first-child button{white-space:nowrap}
       <span><i class="green"></i>۲ تا کمتر از ۴ ساعت</span>
       <span><i class="green" style="background:#329a75"></i>۴ ساعت و بیشتر</span>
       <span><i class="gray"></i>روزهای آینده</span>
-    </div>
     </div>
   </article>
 
@@ -710,7 +708,6 @@ displayDateInput('entryDate',todayISO());displayDateInput('examDate',state.examD
 $('saveEntry').onclick=()=>{const date=jalaliToISO($('entryDate').value),rawH=digitsToLatin($('entryHours').value).trim(),rawM=digitsToLatin($('entryMinutes').value).trim(),h=rawH===''?0:Number(rawH),m=rawM===''?0:Number(rawM),duration=(Number.isInteger(h)&&Number.isInteger(m)&&h>=0&&h<=24&&m>=0&&m<=59&&(h<24||m===0)&&(rawH!==''||rawM!==''))?h+m/60:null,note=$('entryNote').value.trim();if(!date){alert('تاریخ شمسی را به شکل ۱۴۰۵/۰۸/۰۱ وارد یا از تقویم انتخاب کن.');return}if(duration===null){alert('ساعت را بین ۰ تا ۲۴ و دقیقه را بین ۰ تا ۵۹ وارد کن. برای ۲۴ ساعت، دقیقه باید صفر باشد.');return}state.entries[date]={hours:duration,note};save();render();$('entryHours').value='';$('entryMinutes').value='';$('entryNote').value=''};
 $('clearEntry').onclick=()=>{displayDateInput('entryDate',todayISO());$('entryHours').value='';$('entryMinutes').value='';$('entryNote').value=''};
 $('saveGoal').onclick=()=>{const date=jalaliToISO($('examDate').value),h=Number(digitsToLatin($('targetHours').value));if(!date){alert('تاریخ شمسی کنکور را وارد یا از تقویم انتخاب کن.');return}if(!Number.isFinite(h)||h<=0){alert('هدف باید عددی بزرگ‌تر از صفر باشد.');return}state.examDate=date;state.goalHours=h;save();render()};
-$('toggleConsistencyCalendar').onclick=()=>{const content=$('consistencyCalendarContent'),button=$('toggleConsistencyCalendar'),opening=content.hidden;content.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'بستن تقویم استمرار':'نمایش تقویم استمرار';};
 $('saveConsistencyRange').onclick=()=>{const start=jalaliToISO($('consistencyStartDate').value);if(!start){alert('تاریخ شروع شمسی را وارد یا از تقویم انتخاب کن.');return}if(!state.examDate){alert('ابتدا تاریخ کنکور را در بخش هدف کنکور ذخیره کن.');return}if(start>state.examDate){alert('تاریخ شروع نمی‌تواند بعد از تاریخ کنکور باشد.');return}state.consistencyStartDate=start;save();renderConsistencyCalendar();};
 $('exportCsv').onclick=()=>{const rows=[['تاریخ شمسی','ساعت مطالعه (HH:MM)','یادداشت'],...Object.entries(state.entries).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,v])=>[isoToJalali(d),fmtDuration(v.hours),v.note||''])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadBlob(csv,'rasad-study.csv','text/csv;charset=utf-8')};
 $('exportBackup').onclick=()=>downloadBlob(JSON.stringify(state,null,2),'rasad-backup.json','application/json');
